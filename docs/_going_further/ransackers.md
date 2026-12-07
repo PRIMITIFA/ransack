@@ -317,12 +317,13 @@ the name of the sales_rep:
 class SalesAccount < ActiveRecord::Base
   belongs_to :user
   belongs_to :sales_rep, class_name: :User
+end
 
 # in the controller:
-  # The line below would lead to errors thrown later if not for the
-  # "joins(:sales_reps)".
-  @q = SalesAccount.includes(:user).joins(:sales_rep).ransack(params[:q])
-  @sales_accounts = @q.result(distinct: true)
+# The line below would lead to errors thrown later if not for the
+# "joins(:sales_rep)".
+@q = SalesAccount.includes(:user).joins(:sales_rep).ransack(params[:q])
+@sales_accounts = @q.result(distinct: true)
 ```
 
 In the view:
