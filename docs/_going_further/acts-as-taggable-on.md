@@ -33,6 +33,7 @@ def strong_params
   params
     .require(:tasks)
     .permit(:task, :example_field, :project_list)
+end
 ```
 
 ### Form
